@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP2 HUD - Predator Cyberpunk</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./src/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/3.6.2/maplibre-gl.css" />
+
+    <!-- importmap de js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "animejs": "./node_modules/animejs/dist/bundles/anime.esm.min.js",
+            "chart.js": "./node_modules/chart.js/auto/auto.js",
+            "@kurkle/color": "./node_modules/@kurkle/color/dist/color.esm.js",
+            "zdog": "https://esm.sh/zdog",
+            "maplibre-gl": "https://esm.sh/maplibre-gl@3.6.2",
+            "tone": "https://cdn.skypack.dev/tone"
+        }
+    }
+    </script>
+
+    <script src="./src/js/animejs.js" type="module"></script>
+    <script src="./src/js/chartjs.js" type="module"></script>
+    <script src="./src/js/maplibre.js" type="module"></script>
+    <script src="./src/js/bootstrap.js" defer></script>
+</head>
+
+<body>
+    <!--grid qui contient tout -->
+    <div class="hud-grid">
+
+        <!-- la zone de gauche ou ya le zdog et les boutons de navigation-->
+        <div class="zone radar d-flex flex-column justify-content-start align-items-center text-center p-2">
+            <canvas id="radarCanvas" width="275" height="300"></canvas>
+
+            <!-- boutons pour les villes -->
+            <button class="btn btn-outline-danger mt-5 w-100 city-btn" data-city="Los Angeles">Los Angeles</button>
+            <button class="btn btn-outline-danger mt-2 w-100 city-btn" data-city="New York">New York</button>
+            <button class="btn btn-outline-danger mt-2 w-100 city-btn" data-city="Jungle, Guatemala">Guatemala</button>
+            <button class="btn btn-outline-danger mt-2 w-100 city-btn" data-city="San Diego">San Diego</button>
+        </div>
+
+        <!--la map en soi-->
+        <div class="zone center-ui p-2">
+            <div id="map" style="width: 100%; height: 100%; border-radius:10px;"></div>
+        </div>
+
+        <!-- cest ici que jai fais mes charts et mon animejs-->
+        <div class="zone stats d-flex flex-column justify-content-between text-center p-2">
+
+            <!-- chart de temperature -->
+            <div class="card bg-dark text-light w-100 mb-2">
+                <div class="card-body chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
+
+            <!-- cest avec ca que je fais lanimation d'onde -->
+            <div id="wave-container" class="my-2 d-flex justify-content-center align-items-end" style="height:60px;">
+                <div class="animation_chart"></div>
+                <div class="animation_chart2"></div>
+                <div class="animation_chart3"></div>
+                <div class="animation_chart4"></div>
+                <div class="animation_chart5"></div>
+                <div class="animation_chart6"></div>
+            </div>
+
+            <!-- Bouton ecouter qui active lanimation de animejs qui contient aussi deux icone -->
+            <div class="text-center my-2">
+                <button id="btn-listen" class="btn btn-info d-inline-flex align-items-center justify-content-center">
+                    <i class="bi bi-soundwave me-2"></i> 
+                    Écouter
+                    <i class="bi bi-soundwave ms-2"></i> 
+                </button>
+            </div>
+
+            <!-- chart de distance -->
+            <div class="card bg-dark text-light w-100">
+                <div class="card-body chart-container">
+                    <canvas id="distanceChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- cest ma zone du bas ou jai mis deux icones qui glow avec le bouton aussi-->
+        <div class="zone bottom-info d-flex justify-content-center align-items-center p-2">
+            <i class="bi bi-bullseye alien-icon"></i>
+            <button class="btn btn-primary btn-nuke" id="btn-beep">Activer Thermique</button>
+            <i class="bi bi-bullseye alien-icon"></i> 
+        </div>
+    </div>
+
+    <!-- cest la ou linteraction se fait pour les boutons de ville-->
+    <script type="module">
+        import { goToCity } from './src/js/maplibre.js';
+        import { playBeep } from './src/js/tonejs.js';
+
+        const cityButtons = document.querySelectorAll('.city-btn');
+        cityButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const city = btn.dataset.city;
+                goToCity(city);
+                playBeep();
+            });
+        });
+
+        
+        document.getElementById('btn-beep').addEventListener('click', playBeep);
+
+        window.goToCity = goToCity;
+    </script>
+
+    <!-- cest les script pour les dossier js-->
+    <script type="module" src="./src/js/zdog.js"></script>
+    <script type="module" src="./src/js/vfx.js"></script>
+    <script type="module" src="./src/js/animejs.js"></script>
+</body>
+
+</html>

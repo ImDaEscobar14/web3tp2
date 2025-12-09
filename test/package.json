@@ -1,0 +1,29 @@
+{
+  "name": "web3tp2",
+  "version": "1.0.0",
+  "description": "Voici la documentation et ma progression pour le tp2 du cours de Web3 ou l'on doit faire un genre de \"hud\".",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ImDaEscobar14/web3tp2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ImDaEscobar14/web3tp2/issues"
+  },
+  "homepage": "https://github.com/ImDaEscobar14/web3tp2#readme",
+  "dependencies": {
+    "animejs": "^4.2.2",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "chart.js": "^4.5.1",
+    "maplibre-gl": "^5.14.0",
+    "zdog": "^1.1.3"
+  }
+}
